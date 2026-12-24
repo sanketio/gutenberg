@@ -3174,7 +3174,7 @@ test.describe( 'Navigation block submenu toggle styles', () => {
 				styles: {
 					blocks: {
 						'core/navigation': {
-							css: '& .wp-block-navigation-item__content { background-color: rgb(0, 0, 255); }',
+							css: '& .wp-block-navigation-item__content { background-color: rgb(0, 0, 255); padding-left: 20px; padding-right: 30px; }',
 						},
 					},
 				},
@@ -3203,9 +3203,13 @@ test.describe( 'Navigation block submenu toggle styles', () => {
 	} ) => {
 		await page.goto( `/?p=${ postId }` );
 
-		await expect(
-			page.getByRole( 'button', { name: 'About submenu' } )
-		).toHaveCSS( 'background-color', 'rgb(0, 0, 255)' );
+		const toggle = page.getByRole( 'button', { name: 'About submenu' } );
+		await expect( toggle ).toHaveCSS(
+			'background-color',
+			'rgb(0, 0, 255)'
+		);
+		await expect( toggle ).toHaveCSS( 'padding-left', '20px' );
+		await expect( toggle ).toHaveCSS( 'padding-right', '30px' );
 	} );
 
 	test( 'applies custom CSS to the submenu toggle in the editor', async ( {
@@ -3214,9 +3218,15 @@ test.describe( 'Navigation block submenu toggle styles', () => {
 	} ) => {
 		await admin.editPost( postId );
 
-		await expect(
-			editor.canvas.locator( 'button.wp-block-navigation-item__content' )
-		).toHaveCSS( 'background-color', 'rgb(0, 0, 255)' );
+		const toggle = editor.canvas.locator(
+			'button.wp-block-navigation-item__content'
+		);
+		await expect( toggle ).toHaveCSS(
+			'background-color',
+			'rgb(0, 0, 255)'
+		);
+		await expect( toggle ).toHaveCSS( 'padding-left', '20px' );
+		await expect( toggle ).toHaveCSS( 'padding-right', '30px' );
 	} );
 } );
 
